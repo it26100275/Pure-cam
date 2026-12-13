@@ -6,16 +6,22 @@
 
     <application
         android:allowBackup="true"
-        android:label="PureCam Inspector"
-        android:theme="@android:style/Theme.DeviceDefault.Light">
+        android:largeHeap="true"
+        android:label="PureCam"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".InspectorActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.Light" />
     </application>
 
 </manifest>
