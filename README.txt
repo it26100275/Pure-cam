@@ -1,4 +1,3 @@
-PureCam v0.3 - Best mode (multi-frame merge) + Standard mode + Inspector.
-Upload ALL files to GitHub again (Add file > Upload files), same names are replaced.
-New file this version: Merger.kt
-Photos: Pictures/PureCam (file name shows mode / lens / look / frame count).
+PureCam v0.5 - Aperture interface (top bar, glass drawer, Pixel sliders, zoom dial, QuickTake shutter, Pro dials).
+Upload ALL files to GitHub (Add file > Upload files). Same names are replaced.
+Changed: MainActivity.kt, Merger.kt, app/build.gradle.kts   (Portrait.kt and InspectorActivity.kt unchanged)
