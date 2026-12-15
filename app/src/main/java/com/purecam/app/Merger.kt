@@ -190,7 +190,7 @@ class Merger(private val w: Int, private val h: Int, private val noiseScale: Flo
      * Builds the final NV21 image.
      * p / a  = tone curve (shadow lift + contrast), sat = colour strength, sharp = sharpening (0..8)
      */
-    fun finish(p: Float, a: Float, sat: Float, sharp: Int): ByteArray {
+    fun finish(p: Float, a: Float, sat: Float, sharp: Int, warm: Float = 0f): ByteArray {
         val lut = IntArray(256) { i ->
             val x = i / 255f
             var y = 1f - (1f - x).pow(p)
@@ -225,6 +225,7 @@ class Merger(private val w: Int, private val h: Int, private val noiseScale: Flo
         }
 
         val satN = (sat * 16f).toInt()
+        val wShift = (warm * 10f).toInt()
         val off = w * h
         IntStream.range(0, ch).parallel().forEach { y ->
             for (x in 0 until cw) {
@@ -232,8 +233,8 @@ class Merger(private val w: Int, private val h: Int, private val noiseScale: Flo
                 val wt = wC[i].toInt()
                 val u = (sumU[i] + wt / 2) / wt
                 val v = (sumV[i] + wt / 2) / wt
-                val u2 = ((((u - 128) * satN) shr 4) + 128).coerceIn(0, 255)
-                val v2 = ((((v - 128) * satN) shr 4) + 128).coerceIn(0, 255)
+                val u2 = ((((u - 128) * satN) shr 4) + 128 - wShift).coerceIn(0, 255)
+                val v2 = ((((v - 128) * satN) shr 4) + 128 + wShift).coerceIn(0, 255)
                 out[off + i * 2] = v2.toByte()
                 out[off + i * 2 + 1] = u2.toByte()
             }
